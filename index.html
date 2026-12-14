@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Mon Petit Chou 😽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6EA;
+    --pink:#FF9BB8;
+    --pink-deep:#FF6F91;
+    --yellow:#FFD35E;
+    --sky:#8FD3E8;
+    --plum:#4A2545;
+    --coral:#FF7A5C;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:var(--cream);
+    color:var(--plum);
+    overflow-x:hidden;
+    user-select: none;
+  }
+  .khmer{ font-family:'Noto Sans Khmer', 'Quicksand', sans-serif; }
+  h1,h2,h3, .display{ font-family:'Baloo 2', 'Noto Sans Khmer', sans-serif; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline: 3px solid var(--plum);
+    outline-offset: 4px;
+  }
+
+  /* ---------- Floating background bits ---------- */
+  .floaty{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .floaty span{
+    position:absolute;
+    font-size: 22px;
+    opacity:0.55;
+    animation: drift linear infinite;
+  }
+  @keyframes drift{
+    0%{ transform: translateY(110vh) rotate(0deg); }
+    100%{ transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  /* Audio Control Float Button */
+  .audio-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: var(--white);
+    border: 3px solid var(--pink-deep);
+    color: var(--pink-deep);
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 16px rgba(74,37,69,0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+  .audio-btn:hover {
+    transform: scale(1.05);
+    background: var(--pink-deep);
+    color: var(--white);
+  }
+
+  section{
+    position:relative;
+    z-index:1;
+    padding: 90px 20px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,211,94,0.35), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(143,211,232,0.35), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,155,184,0.4), transparent 45%),
+      var(--cream);
+    padding: 40px 20px;
+  }
+  .eyebrow{
+    display:inline-block;
+    background:var(--white);
+    color:var(--pink-deep);
+    font-weight:700;
+    padding:8px 20px;
+    border-radius:999px;
+    font-size:0.95rem;
+    letter-spacing:0.5px;
+    box-shadow: 0 4px 0 rgba(74,37,69,0.08);
+    margin-bottom: 26px;
+    animation: pop-in 0.7s ease both;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    line-height:1.05;
+    color:var(--plum);
+    font-weight:800;
+    animation: pop-in 0.8s 0.1s ease both;
+  }
+  .hero h1 .name{
+    display:block;
+    color:var(--pink-deep);
+    -webkit-text-stroke: 2px var(--plum);
+    text-shadow: 4px 4px 0 var(--yellow);
+    margin-top: 6px;
+  }
+  .hero .sub{
+    margin-top:26px;
+    font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+    max-width: 640px;
+    font-weight:600;
+    color:var(--plum);
+    opacity:0.85;
+    animation: pop-in 0.8s 0.25s ease both;
+  }
+  .hero .age-badge{
+    margin-top:34px;
+    background:var(--plum);
+    color:var(--cream);
+    border-radius: 28px;
+    padding: 14px 30px;
+    font-family:'Baloo 2';
+    font-size:1.15rem;
+    font-weight:700;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+    animation: pop-in 0.8s 0.4s ease both, bob 3.5s 1.2s ease-in-out infinite;
+  }
+  .scroll-cue{
+    margin-top: 50px;
+    font-size: 0.95rem;
+    font-weight:600;
+    color:var(--plum);
+    opacity:0.6;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  @keyframes pop-in{
+    0%{ opacity:0; transform: translateY(18px) scale(0.96); }
+    100%{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-8px); }
+  }
+
+  /* ---------- section headers ---------- */
+  .section-head{
+    text-align:center;
+    max-width: 640px;
+    margin: 0 auto 50px;
+  }
+  .section-head .tag{
+    color:var(--pink-deep);
+    font-weight:700;
+    font-size:0.9rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+  .section-head h2{
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    margin-top:10px;
+    color:var(--plum);
+  }
+  .section-head p{
+    margin-top:14px;
+    font-weight:500;
+    opacity:0.75;
+    font-size:1.05rem;
+  }
+
+  /* ---------- LUXURY CAKE STAGE ---------- */
+  .cake-section {
+    background: var(--white);
+    border-radius: 40px;
+    max-width: 800px;
+    margin: 0 auto 60px;
+    padding: 50px 30px;
+    box-shadow: 0 16px 32px rgba(74,37,69,0.08);
+    border: 3px solid var(--pink);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .mic-btn {
+    background: linear-gradient(135deg, #e63946, #ff4d6d);
+    border: none;
+    color: #fff;
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+    transition: all 0.3s ease;
+    margin-bottom: 25px;
+  }
+  .mic-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6);
+  }
+  .mic-btn.active {
+    background: linear-gradient(135deg, #2a9d8f, #2ec4b6);
+    box-shadow: 0 4px 15px rgba(42, 157, 143, 0.4);
+  }
+
+  .stage {
+    position: relative;
+    width: 320px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: 10px;
+  }
+  .plate {
+    position: absolute;
+    bottom: 0;
+    width: 330px;
+    height: 18px;
+    background: #f8fafc;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15), inset 0 -4px 0 #cbd5e1;
+  }
+  .tier {
+    position: absolute;
+    border-radius: 12px 12px 0 0;
+    box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.08);
+  }
+  .tier-bottom {
+    width: 260px;
+    height: 100px;
+    bottom: 18px;
+    background: #fff0f3;
+  }
+  .tier-top {
+    width: 190px;
+    height: 85px;
+    bottom: 118px;
+    background: #fff0f3;
+  }
+  .jam-drip {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 28px;
+    background: #c9184a;
+    border-radius: 12px 12px 8px 8px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+  .jam-drip::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: radial-gradient(circle, #c9184a 60%, transparent 65%);
+    background-size: 20px 30px;
+    background-repeat: repeat-x;
+  }
+  .strawberry-slices {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px;
+  }
+  .slice {
+    width: 16px;
+    height: 22px;
+    background: #ff4d6d;
+    border: 2px solid #fff;
+    border-radius: 50% 50% 20% 20%;
+  }
+  .toppings {
+    position: absolute;
+    bottom: 203px;
+    width: 170px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 5;
+  }
+  .topping-strawberry {
+    width: 24px;
+    height: 30px;
+    background: #c9184a;
+    border-radius: 50% 50% 30% 30%;
+    position: relative;
+  }
+  .topping-strawberry::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 7px;
+    width: 10px;
+    height: 6px;
+    background: #38b000;
+    border-radius: 50%;
+  }
+  .topping-berry {
+    width: 14px;
+    height: 14px;
+    background: #3a0ca3;
+    border-radius: 50%;
+  }
+  .candles {
+    position: absolute;
+    bottom: 203px;
+    width: 110px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+  }
+  .candle {
+    position: relative;
+    width: 10px;
+    height: 42px;
+    background: repeating-linear-gradient(45deg, #ffb703, #ffb703 5px, #ffffff 5px, #ffffff 10px);
+    border-radius: 3px 3px 0 0;
+    cursor: pointer;
+  }
+  .wick {
+    position: absolute;
+    top: -6px;
+    left: 4px;
+    width: 2px;
+    height: 6px;
+    background: #333;
+  }
+  .flame {
+    position: absolute;
+    top: -22px;
+    left: -4px;
+    width: 18px;
+    height: 22px;
+    background: radial-gradient(ellipse at bottom, #ffea00 0%, #ff6d00 60%, transparent 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 12px #ffb703, 0 0 24px #ff4800;
+    animation: flicker 0.2s infinite alternate;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .candle.off .flame {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+  }
+  .smoke {
+    position: absolute;
+    top: -20px;
+    left: 1px;
+    width: 8px;
+    height: 8px;
+    background: rgba(220, 220, 220, 0.7);
+    border-radius: 50%;
+    opacity: 0;
+  }
+  .candle.off .smoke {
+    animation: puff 1s ease-out forwards;
+  }
+  @keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); }
+    100% { transform: scale(1.1) rotate(2deg); }
+  }
+  @keyframes puff {
+    0% { opacity: 0.8; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-30px) scale(2.5); }
+  }
+
+  /* ---------- CALENDAR ---------- */
+  .calendar-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .calendar-card{
+    position: relative;
+    background:var(--white);
+    border-radius: 28px;
+    padding: 30px 28px 34px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 18px 0 rgba(74,37,69,0.08);
+    border: 3px solid var(--plum);
+  }
+  .cal-baby-pic {
+    position: absolute;
+    top: -45px;
+    right: 15px;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 4px solid var(--pink-deep);
+    object-fit: cover;
+    box-shadow: 0 6px 14px rgba(74,37,69,0.25);
+    background: var(--cream);
+    z-index: 10;
+  }
+  .cal-header{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom: 18px;
+  }
+  .cal-header .month{
+    font-family:'Baloo 2';
+    font-weight:800;
+    font-size:1.5rem;
+    color:var(--plum);
+  }
+  .cal-header .year{
+    font-weight:700;
+    color:var(--pink-deep);
+    font-size:1.1rem;
+  }
+  .cal-grid{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    gap:6px;
+    text-align:center;
+  }
+  .cal-grid .dow{
+    font-size:0.75rem;
+    font-weight:700;
+    color:var(--plum);
+    opacity:0.5;
+    padding-bottom:4px;
+  }
+  .cal-grid .day{
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    font-weight:600;
+    font-size:0.9rem;
+    color:var(--plum);
+  }
+  .cal-grid .day.blank{ visibility:hidden; }
+  .cal-grid .day.bday{
+    background: var(--pink-deep);
+    color:var(--white);
+    font-family:'Baloo 2';
+    font-weight:800;
+    font-size:1.1rem;
+    position:relative;
+    box-shadow: 0 4px 0 rgba(74,37,69,0.25);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .cal-grid .day.bday::after{
+    content:"🎂";
+    position:absolute;
+    top:-20px;
+    font-size:1rem;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.12); }
+  }
+  .cal-footer{
+    margin-top:20px;
+    text-align:center;
+    font-weight:700;
+    color:var(--pink-deep);
+    font-family:'Baloo 2';
+    font-size:1.05rem;
+  }
+
+  /* ---------- Lively calendar ---------- */
+  .calendar-card{animation:cal-float 4s ease-in-out infinite,cal-glow 3s ease-in-out infinite}
+  .cal-baby-pic{animation:cal-swing 2.5s ease-in-out infinite}
+  .cal-header .month,.cal-header .year{display:inline-block;animation:cal-hop 2s ease-in-out infinite}
+  .cal-header .year{animation-delay:.3s}
+  .cal-grid .day:not(.bday){animation:cal-wave 3s ease-in-out infinite}
+  .cal-grid .day:nth-child(7n+2){animation-delay:.12s}
+  .cal-grid .day:nth-child(7n+3){animation-delay:.24s}
+  .cal-grid .day:nth-child(7n+4){animation-delay:.36s}
+  .cal-grid .day:nth-child(7n+5){animation-delay:.48s}
+  .cal-grid .day:nth-child(7n+6){animation-delay:.6s}
+  .cal-grid .day:nth-child(7n){animation-delay:.72s}
+  .calendar-card .cal-grid .day.bday{animation:cal-beat 1.2s ease-in-out infinite,cal-ring 1.2s ease-out infinite}
+  .cal-footer{animation:cal-beat 2s ease-in-out infinite}
+  @keyframes cal-float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -10px;rotate:1deg}}
+  @keyframes cal-glow{0%,100%{border-color:#4A2545;box-shadow:0 18px 30px rgba(255,111,145,.2)}50%{border-color:#FF6F91;box-shadow:0 18px 45px rgba(255,111,145,.6)}}
+  @keyframes cal-swing{0%,100%{rotate:-8deg;scale:1}50%{rotate:8deg;scale:1.1}}
+  @keyframes cal-hop{0%,60%,100%{translate:0 0}30%{translate:0 -6px}}
+  @keyframes cal-wave{0%,30%,100%{translate:0 0;color:#4A2545}15%{translate:0 -6px;color:#FF6F91}}
+  @keyframes cal-beat{0%,40%,100%{scale:1}20%{scale:1.15}}
+  @keyframes cal-ring{0%{box-shadow:0 0 0 0 rgba(255,111,145,.8)}100%{box-shadow:0 0 0 14px rgba(255,111,145,0)}}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap: 34px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .polaroid{
+    background:var(--white);
+    padding: 14px 14px 42px;
+    border-radius: 6px;
+    box-shadow: 0 12px 24px rgba(74,37,69,0.15);
+    width: 220px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position:relative;
+    cursor: pointer;
+  }
+  .polaroid:hover{
+    transform: translateY(-10px) rotate(0deg) scale(1.04) !important;
+    box-shadow: 0 20px 30px rgba(74,37,69,0.22);
+    z-index:5;
+  }
+  .polaroid img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:2px;
+    display:block;
+  }
+  .polaroid .cap{
+    position:absolute;
+    bottom:12px;
+    left:0;
+    right:0;
+    text-align:center;
+    font-family:'Baloo 2';
+    font-size:0.95rem;
+    color:var(--plum);
+  }
+  .polaroid:nth-child(1){ transform: rotate(-6deg); }
+  .polaroid:nth-child(2){ transform: rotate(4deg); }
+  .polaroid:nth-child(3){ transform: rotate(-3deg); }
+  .polaroid:nth-child(4){ transform: rotate(5deg); }
+  .polaroid:nth-child(5){ transform: rotate(-5deg); }
+  .polaroid:nth-child(6){ transform: rotate(3deg); }
+  .polaroid:nth-child(7){ transform: rotate(-4deg); }
+  .polaroid:nth-child(8){ transform: rotate(-6deg); }
+  .polaroid:nth-child(9){ transform: rotate(4deg); }
+  .polaroid:nth-child(10){ transform: rotate(-3deg); }
+  .polaroid:nth-child(11){ transform: rotate(5deg); }
+  .polaroid:nth-child(12){ transform: rotate(-5deg); }
+  .polaroid:nth-child(13){ transform: rotate(3deg); }
+  .polaroid:nth-child(14){ transform: rotate(-4deg); }
+  .polaroid:nth-child(15){ transform: rotate(-6deg); }
+  .polaroid:nth-child(16){ transform: rotate(4deg); }
+  .polaroid:nth-child(17){ transform: rotate(-3deg); }
+  .polaroid:nth-child(18){ transform: rotate(5deg); }
+  .polaroid:nth-child(19){ transform: rotate(-5deg); }
+  .polaroid:nth-child(20){ transform: rotate(3deg); }
+  .polaroid:nth-child(21){ transform: rotate(-4deg); }
+  .polaroid:nth-child(22){ transform: rotate(-6deg); }
+  .polaroid:nth-child(23){ transform: rotate(4deg); }
+  .polaroid:nth-child(24){ transform: rotate(-3deg); }
+  .polaroid:nth-child(25){ transform: rotate(5deg); }
+  .polaroid:nth-child(26){ transform: rotate(-5deg); }
+  .polaroid:nth-child(27){ transform: rotate(3deg); }
+  .polaroid:nth-child(28){ transform: rotate(-4deg); }
+  .polaroid:nth-child(29){ transform: rotate(-6deg); }
+  .polaroid:nth-child(30){ transform: rotate(4deg); }
+  .polaroid:nth-child(31){ transform: rotate(-3deg); }
+  .polaroid:nth-child(32){ transform: rotate(5deg); }
+  .polaroid:nth-child(33){ transform: rotate(-5deg); }
+  .polaroid:nth-child(34){ transform: rotate(3deg); }
+  .polaroid:nth-child(35){ transform: rotate(-4deg); }
+  .polaroid:nth-child(36){ transform: rotate(-6deg); }
+  .polaroid:nth-child(37){ transform: rotate(4deg); }
+  .polaroid:nth-child(38){ transform: rotate(-3deg); }
+  .polaroid:nth-child(39){ transform: rotate(5deg); }
+  .polaroid:nth-child(40){ transform: rotate(-5deg); }
+  .polaroid:nth-child(41){ transform: rotate(3deg); }
+  .polaroid:nth-child(42){ transform: rotate(-4deg); }
+  .polaroid:nth-child(43){ transform: rotate(-6deg); }
+  .polaroid:nth-child(44){ transform: rotate(4deg); }
+  .polaroid:nth-child(45){ transform: rotate(-3deg); }
+  .polaroid:nth-child(46){ transform: rotate(5deg); }
+  .polaroid:nth-child(47){ transform: rotate(-5deg); }
+  .polaroid:nth-child(48){ transform: rotate(3deg); }
+  .polaroid:nth-child(49){ transform: rotate(-4deg); }
+  .polaroid:nth-child(50){ transform: rotate(-6deg); }
+  .polaroid:nth-child(51){ transform: rotate(4deg); }
+  .polaroid:nth-child(52){ transform: rotate(-3deg); }
+  .polaroid:nth-child(53){ transform: rotate(5deg); }
+  .polaroid:nth-child(54){ transform: rotate(-5deg); }
+  .polaroid:nth-child(55){ transform: rotate(3deg); }
+  .polaroid:nth-child(56){ transform: rotate(-4deg); }
+  .polaroid:nth-child(57){ transform: rotate(-6deg); }
+  .polaroid:nth-child(58){ transform: rotate(4deg); }
+  .polaroid:nth-child(59){ transform: rotate(-3deg); }
+  .polaroid:nth-child(60){ transform: rotate(5deg); }
+  .polaroid:nth-child(61){ transform: rotate(-5deg); }
+  .polaroid:nth-child(62){ transform: rotate(3deg); }
+  .polaroid:nth-child(63){ transform: rotate(-4deg); }
+  .polaroid:nth-child(64){ transform: rotate(-6deg); }
+  .polaroid:nth-child(65){ transform: rotate(4deg); }
+  .polaroid:nth-child(66){ transform: rotate(-3deg); }
+  .polaroid:nth-child(67){ transform: rotate(5deg); }
+  .polaroid:nth-child(68){ transform: rotate(-5deg); }
+  .polaroid:nth-child(69){ transform: rotate(3deg); }
+  .polaroid:nth-child(70){ transform: rotate(-4deg); }
+  .polaroid:nth-child(71){ transform: rotate(-6deg); }
+  .polaroid:nth-child(72){ transform: rotate(4deg); }
+  .polaroid:nth-child(73){ transform: rotate(-3deg); }
+  .polaroid:nth-child(74){ transform: rotate(5deg); }
+  .polaroid:nth-child(75){ transform: rotate(-5deg); }
+  .polaroid:nth-child(76){ transform: rotate(3deg); }
+  .polaroid:nth-child(77){ transform: rotate(-4deg); }
+
+  /* ---------- REASONS WHY CARDS ---------- */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .reason-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px;
+    border: 2px solid var(--pink);
+    box-shadow: 0 10px 20px rgba(74,37,69,0.06);
+    transition: transform 0.3s ease;
+    text-align: center;
+  }
+  .reason-card:hover {
+    transform: translateY(-5px);
+  }
+  .reason-icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+  }
+  .reason-card h4 {
+    font-family: 'Baloo 2', sans-serif;
+    color: var(--pink-deep);
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  .reason-card p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  /* ---------- WISH ---------- */
+  .wish-section{
+    background: var(--plum);
+    color: var(--cream);
+    border-radius: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .wish-section::before{
+    content:"";
+    position:absolute;
+    top:-60px; right:-60px;
+    width:220px; height:220px;
+    background: var(--pink-deep);
+    border-radius:50%;
+    opacity:0.35;
+  }
+  .wish-section::after{
+    content:"";
+    position:absolute;
+    bottom:-80px; left:-80px;
+    width:260px; height:260px;
+    background: var(--sky);
+    border-radius:50%;
+    opacity:0.25;
+  }
+  .wish-section .quote-mark{
+    font-family:'Baloo 2';
+    font-size:4rem;
+    color:var(--yellow);
+    line-height:1;
+  }
+  .wish-section p.wish-text{
+    position:relative;
+    font-size: clamp(1.1rem, 2.8vw, 1.55rem);
+    font-weight:600;
+    line-height:1.6;
+    max-width:640px;
+    margin: 10px auto 0;
+  }
+  .wish-section .signoff{
+    position:relative;
+    margin-top:30px;
+    font-family:'Baloo 2';
+    color:var(--yellow);
+    font-size:1.2rem;
+  }
+
+  /* ---------- PRESENT / SURPRISE ---------- */
+  .gift-hub-card {
+    background: var(--white);
+    border-radius: 32px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    box-shadow: 0 18px 36px rgba(74,37,69,0.08);
+    border: 3px dashed var(--pink);
+    text-align: center;
+  }
+  .unopened-box {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+  }
+  .unopened-box:hover {
+    transform: scale(1.05);
+  }
+  .gift-emoji-icon {
+    font-size: 5rem;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .opened-box-content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  .opened-box-content.show {
+    display: flex;
+  }
+  .win-heart-title {
+    font-family: 'Baloo 2', 'Noto Sans Khmer', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: var(--pink-deep);
+    margin-top: 10px;
+    text-shadow: 2px 2px 0 var(--yellow);
+    line-height: 1.3;
+  }
+  .win-heart-sub {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--plum);
+    margin-top: 14px;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+  .rewrap-btn {
+    margin-top: 24px;
+    background: var(--cream);
+    border: 2px solid var(--pink);
+    color: var(--plum);
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .rewrap-btn:hover {
+    background: var(--pink);
+    color: var(--white);
+  }
+
+  /* ---------- Lively buttons ---------- */
+  .audio-btn,.mic-btn,.rewrap-btn{overflow:hidden;animation:btn-bob 2s ease-in-out infinite,btn-ring 2s ease-out infinite}
+  .mic-btn,.rewrap-btn{position:relative}
+  .audio-btn::after,.mic-btn::after,.rewrap-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:btn-shine 2.8s ease-in-out infinite}
+  .audio-btn:active,.mic-btn:active,.rewrap-btn:active,.modal-close:active,.unopened-box:active{scale:.9}
+  .modal-close{transition:rotate .3s,scale .15s}
+  .modal-close:hover,.modal-close:active{rotate:90deg}
+  .gift-emoji-icon{animation:bounce 2s infinite,btn-wiggle 2s ease-in-out infinite}
+  .unopened-box h3{animation:btn-bob 1.4s ease-in-out infinite}
+  @keyframes btn-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+  @keyframes btn-ring{0%{box-shadow:0 0 0 0 rgba(255,111,145,.7)}100%{box-shadow:0 0 0 16px rgba(255,111,145,0)}}
+  @keyframes btn-shine{0%,50%{left:-60%}100%{left:130%}}
+  @keyframes btn-wiggle{0%,60%,100%{rotate:0deg}70%{rotate:-12deg}80%{rotate:12deg}90%{rotate:-6deg}}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+  /* ---------- Extra lively ---------- */
+  .audio-btn,.mic-btn,.rewrap-btn{background-size:300% 100%;border-color:var(--white);color:var(--white);animation:btn-jelly 1.8s ease-in-out infinite,btn-ring 1.8s ease-out infinite,btn-colors 4s linear infinite}
+  .audio-btn,.audio-btn:hover,.mic-btn,.rewrap-btn,.rewrap-btn:hover{background-image:linear-gradient(90deg,#ff6f91,#ff7a5c,#ffb703,#c77dff,#ff6f91)}
+  .mic-btn.active{background-image:linear-gradient(90deg,#2a9d8f,#2ec4b6,#2a9d8f)}
+  .audio-btn #audioIcon{display:inline-block;animation:btn-spin 2s linear infinite}
+  .unopened-box .gift-emoji-icon{animation:bounce 1.2s infinite,btn-wiggle 1.2s ease-in-out infinite}
+  .unopened-box{position:relative}
+  .unopened-box::before,.unopened-box::after{content:"✨";position:absolute;top:0;left:18%;font-size:1.8rem;animation:btn-twinkle 1.4s ease-in-out infinite}
+  .unopened-box::after{content:"💖";left:auto;right:18%;top:30px;animation-delay:.7s}
+  @keyframes btn-jelly{0%,60%,100%{transform:scale(1,1)}68%{transform:scale(1.18,.86)}76%{transform:scale(.9,1.12)}84%{transform:scale(1.07,.95)}92%{transform:scale(.98,1.02)}}
+  @keyframes btn-colors{from{background-position:0 0}to{background-position:150% 0}}
+  @keyframes btn-spin{to{rotate:360deg}}
+  @keyframes btn-twinkle{0%,100%{opacity:0;scale:.4;translate:0 10px}50%{opacity:1;scale:1.2;translate:0 -10px}}
+
+  /* ---------- MODAL LIGHTBOX ---------- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(74,37,69,0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-content {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal-content {
+    transform: scale(1);
+  }
+  .modal-content img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--cream);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--plum);
+  }
+
+  canvas#confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+  }
+
+  footer{
+    text-align:center;
+    padding: 50px 20px 70px;
+    font-weight:600;
+    color:var(--plum);
+    opacity:0.55;
+    font-size:0.9rem;
+  }
+
+  @media (max-width:600px){
+    .wish-section{ padding: 50px 24px; border-radius: 26px; }
+    .polaroid{ width: 44vw; }
+    .polaroid img{ height: 44vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background music -->
+<audio id="birthdayAudio" loop preload="none">
+  <source src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/9e2ea31ade7e3c16667484ca5fc1f156c62763c2/BD%20song.m4a" type="audio/mp4">
+</audio>
+
+<button class="audio-btn" id="audioToggleBtn" onclick="toggleBirthdayAudio()">
+  <span id="audioIcon">🎵</span>
+  <span id="audioText">ចាក់ភ្លេង</span>
+</button>
+
+<div class="floaty" id="floaty"></div>
+<canvas id="confetti"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">🎉 October 24th Forever 🎉</span>
+  <h1>Happy Birthday<span class="name">Mon Petit Chou 😽</span></h1>
+  <p class="sub khmer">សូមជូនពរថ្ងៃខួបកំណើត! 💕</p>
+  <div class="age-badge">🎂 Born October 24, 2001</div>
+  <div class="scroll-cue">↓ Scroll to see what Surprises await! ↓</div>
+</section>
+
+<!-- INTERACTIVE CAKE SECTION -->
+<section class="cake-section">
+  <h2 id="cakeTitle" class="khmer" style="color:var(--pink-deep); margin-bottom: 6px;">🍓 រីករាយថ្ងៃខួបកំណើត 🍓</h2>
+  <p class="khmer" style="font-size:0.95rem; opacity:0.8; margin-bottom: 20px;">ចុចលើទៀន ឬប្រើ Microphone ដើម្បីផ្លុំពន្លត់</p>
+
+  <button class="mic-btn" id="micBtn">🎤 Blow via Mic</button>
+
+  <div class="stage">
+    <div class="toppings">
+      <div class="topping-strawberry"></div>
+      <div class="topping-berry"></div>
+      <div class="topping-strawberry"></div>
+    </div>
+
+    <div class="candles">
+      <div class="candle" onclick="extinguish(this)">
+        <div class="wick"></div>
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+      <div class="candle" onclick="extinguish(this)">
+        <div class="wick"></div>
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+    </div>
+
+    <div class="tier tier-top">
+      <div class="jam-drip"></div>
+    </div>
+
+    <div class="tier tier-bottom">
+      <div class="jam-drip"></div>
+      <div class="strawberry-slices">
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+      </div>
+    </div>
+
+    <div class="plate"></div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar">
+  <div class="section-head">
+    <div class="tag khmer">ថ្ងៃពិសេស</div>
+    <h2>The Most Important Date</h2>
+    <p>Every October, this little square turns into the best day of the year.</p>
+  </div>
+  <div class="calendar-wrap">
+    <div class="calendar-card">
+      <img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/main/Screenshot%202026-10-12%20172050.png" alt="Baby Photo Placeholder" class="cal-baby-pic">
+
+      <div class="cal-header">
+        <span class="month">October</span>
+        <span class="year">2001</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-footer khmer">🎈 ថ្ងៃទី ២៤ តុលា — ថ្ងៃកំណើតរបស់អូន 🎈</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-head">
+    <div class="tag">Little moments</div>
+    <h2>Cute By Nature 🌼</h2>
+    <p>Just a few of my favorite frames of you. (Click to view!)</p>
+  </div>
+  <div class="gallery">
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825044768.jpg', 'little moments ✨', '')">
+      <img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825044768.jpg" alt="Memory Photo 1">
+      <span class="cap">little moments ✨</span>
+    </div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825041782.jpg', 'little moments ✨', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825041782.jpg" alt="Matcha atelier photo"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825035756.jpg', 'little moments ✨', ' ')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825035756.jpg" alt="Graduation photo with flowers"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825029622.jpg', 'little moments ✨', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1741825029622.jpg" alt="Vintage camera photo"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1786185383779.jpg', 'little moments ✨', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1786185383779.jpg" alt="Vintage bookshelf photo"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1786185386651.jpg', 'little moments ✨', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1786185386651.jpg" alt="Beach heart hands photo"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1786185398217.jpg', 'little moments ✨', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD/refs/heads/main/FB_IMG_1786185398217.jpg" alt="Foggy trail lantern photo"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1786185394797.jpg', 'little moments ✨', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1786185394797.jpg" alt="Foggy trail lantern photo"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1786185390552.jpg', 'little moments ✨', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1786185390552.jpg" alt="Foggy trail lantern photo"><span class="cap">little moments ✨</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099130654.jpg', '😻', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099130654.jpg" alt="Foggy trail lantern photo"><span class="cap">🍨😊</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099121256.jpg', '😻', 'Soo Cute')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099121256.jpg" alt="Foggy trail lantern photo"><span class="cap">🍨😊</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099093885.jpg', '🍰🎂', 'Time flies so fast, But U look still Young')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099093885.jpg" alt="Foggy trail lantern photo"><span class="cap">😃😋</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099086098.jpg', '🍰🎂', 'Happy BD Ma LADY')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099086098.jpg" alt="Foggy trail lantern photo"><span class="cap">😃😋</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099035402.jpg', '👩🩺', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099035402.jpg" alt="Foggy trail lantern photo"><span class="cap">😻😻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099026016.jpg', '👩🩺', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740099026016.jpg" alt="Foggy trail lantern photo"><span class="cap">😻😻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098607415.jpg', '👩🩺', 'R U Shy???')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098607415.jpg" alt="Foggy trail lantern photo"><span class="cap">😻😻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098398210.jpg', '👩🩺', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098398210.jpg" alt="Foggy trail lantern photo"><span class="cap">😻😻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098663339.jpg', '👩🩺', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098663339.jpg" alt="Foggy trail lantern photo"><span class="cap">😻😻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098805035.jpg', '🏊‍♂️🛟🐟', 'Aww So Cute Babe😻')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098805035.jpg" alt="Foggy trail lantern photo"><span class="cap">🧜‍♀️🐋🐳</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098791653.jpg', '🏊‍♂️🛟🐟', 'Beautifullll')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098791653.jpg" alt="Foggy trail lantern photo"><span class="cap">🧜‍♀️🐋🐳</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1739860783610.jpg', '🏊‍♂️🛟🐟', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1739860783610.jpg" alt="Foggy trail lantern photo"><span class="cap">🧜‍♀️🐋🐳</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098669878.jpg', '🏊‍♂️🛟🐟', 'U r hot like Fire, but staying in water ')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098669878.jpg" alt="Foggy trail lantern photo"><span class="cap">🧜‍♀️🐋🐳</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098680771.jpg', '🏊‍♂️🛟🐟', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098680771.jpg" alt="Foggy trail lantern photo"><span class="cap">🧜‍♀️🐋🐳</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098565833.jpg', '🥰😍😍', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098565833.jpg" alt="Foggy trail lantern photo"><span class="cap">👍🤤🍔</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098313463.jpg', 'Another Cute one', '🥰😍😍')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/FB_IMG_1740098313463.jpg" alt="Foggy trail lantern photo"><span class="cap">👍🤤🍔</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096857886.jpg', 'adventure ready 🏞️', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096857886.jpg" alt="Foggy trail lantern photo"><span class="cap">adventure ready 🏞️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096861243.jpg', 'adventure ready 🏞️', 'Hehe, cute ទៀតហើយ')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096861243.jpg" alt="Foggy trail lantern photo"><span class="cap">adventure ready 🏞️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096878042.jpg', 'adventure ready 🏞️', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096878042.jpg" alt="Foggy trail lantern photo"><span class="cap">adventure ready 🏞️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096881872.jpg', 'adventure ready 🏞️', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096881872.jpg" alt="Foggy trail lantern photo"><span class="cap">adventure ready 🏞️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096893328.jpg', 'adventure ready 🏞️', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096893328.jpg" alt="Foggy trail lantern photo"><span class="cap">adventure ready 🏞️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096895820.jpg', 'adventure ready 🏞️', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/fea3c2e352017fd65c80d094fa0d714eb2896c28/FB_IMG_1740096895820.jpg" alt="Foggy trail lantern photo"><span class="cap">adventure ready 🏞️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740098453186.jpg', 'Ur smile feels like home', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740098453186.jpg" alt="Foggy trail lantern photo"><span class="cap">🥰🍓🤩</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/91fded4cb634426b0e4c397b4b8e459ca314c2c2/FB_IMG_1740097058577.jpg', 'U r so so beautiful ma little gurl', '🫶😘❤️')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/91fded4cb634426b0e4c397b4b8e459ca314c2c2/FB_IMG_1740097058577.jpg" alt="Foggy trail lantern photo"><span class="cap">❤️🥰❤️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/91fded4cb634426b0e4c397b4b8e459ca314c2c2/FB_IMG_1740097051158.jpg', '🫶😘❤️', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/91fded4cb634426b0e4c397b4b8e459ca314c2c2/FB_IMG_1740097051158.jpg" alt="Foggy trail lantern photo"><span class="cap">❤️🥰❤️</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1740098430959.jpg', '🌸🌷🌷', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1740098430959.jpg" alt="Foggy trail lantern photo"><span class="cap">⛰🏞🌄</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1740098374936.jpg', 'They say: យើងស្រលាញ់ព្រៃឈើ, BUT I would always say: I LOVE U', '💕🥰')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1740098374936.jpg" alt="Foggy trail lantern photo"><span class="cap">😃🎋🌳</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1740095681070.jpg', 'ប្លង់នេះក៏ cute ដែរ', '💕🥰')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1740095681070.jpg" alt="Foggy trail lantern photo"><span class="cap">😃🎋🌳</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1739860733487.jpg', 'Always Cute Little Gurl', '🥰😍❤️')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/77cdf206f38f950271963f56adc7c17891873266/FB_IMG_1739860733487.jpg" alt="Foggy trail lantern photo"><span class="cap">🥰😍</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740096983500.jpg', '🐣🐓🐣', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740096983500.jpg" alt="Foggy trail lantern photo"><span class="cap">🤩😍🤩</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/IMG_20260925_112424_689.jpg', '🦢', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/IMG_20260925_112424_689.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740097272977.jpg', '🦢', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740097272977.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740097265859.jpg', 'Sooo Pretyyy Gurl', '🦢')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740097265859.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740097259746.jpg', '🦢', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/216e0deebbd04c80f6f27ff7c01badbbd90101f1/FB_IMG_1740097259746.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/FB_IMG_1740097131681.jpg', '🎣', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/FB_IMG_1740097131681.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/FB_IMG_1740097149814.jpg', '🎣', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/FB_IMG_1740097149814.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/FB_IMG_1740097227996.jpg', 'I wanna be that fish 🎣', '😫')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/FB_IMG_1740097227996.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/IMG_20260925_112429_654.jpg', '🎣', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/d37e3a1a64bddeccd8e4598ada66854ca73afe23/IMG_20260925_112429_654.jpg" alt="Foggy trail lantern photo"><span class="cap">🐋🫍🦈</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/FB_IMG_1740097710388.jpg', 'U r in Dai ✌🏻 style, But I am in Love With U 👉🏻👈🏻', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/FB_IMG_1740097710388.jpg" alt="Foggy trail lantern photo"><span class="cap">🏕🏔🎆</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/FB_IMG_1740097750510.jpg', 'U r in Dai ✌🏻 style, But I am in Love With U 👉🏻👈🏻', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/FB_IMG_1740097750510.jpg" alt="Foggy trail lantern photo"><span class="cap">🏕🏔🎆</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/IMG_20260730_171205_395.jpg', 'I want to tell U that *Cute ហ្មងហ្អា😚*', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/IMG_20260730_171205_395.jpg" alt="Foggy trail lantern photo"><span class="cap">🏕🏔🎆</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/IMG_20260730_171207_712.jpg', 'I want to tell U that *Cute ហ្មងហ្អា😚*', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/IMG_20260730_171207_712.jpg" alt="Foggy trail lantern photo"><span class="cap">🏕🏔🎆</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/FB_IMG_1746765204565.jpg', 'I want to tell U that *Cute ហ្មងហ្អា😚*', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/c5628deef45a2c649c72b4e80bddf40ccac10b55/FB_IMG_1746765204565.jpg" alt="Foggy trail lantern photo"><span class="cap">🏕🏔🎆</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/22f56ebbffe162da2eb04498cd8787d489cbea7a/FB_IMG_1740095499273.jpg', 'Beautifulll LADY', '😚')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/22f56ebbffe162da2eb04498cd8787d489cbea7a/FB_IMG_1740095499273.jpg" alt="Foggy trail lantern photo"><span class="cap">💝</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/22f56ebbffe162da2eb04498cd8787d489cbea7a/FB_IMG_1740095521946.jpg', 'Beautifulll LADY', '😚')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/22f56ebbffe162da2eb04498cd8787d489cbea7a/FB_IMG_1740095521946.jpg" alt="Foggy trail lantern photo"><span class="cap">💝</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/22f56ebbffe162da2eb04498cd8787d489cbea7a/FB_IMG_1740067049169.jpg', 'Beautifulll LADY', '😚')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/22f56ebbffe162da2eb04498cd8787d489cbea7a/FB_IMG_1740067049169.jpg" alt="Foggy trail lantern photo"><span class="cap">💝</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20250708_193632_011.jpg', 'Beautifulll LADY', '😚')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20250708_193632_011.jpg" alt="Foggy trail lantern photo"><span class="cap">💝</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/FB_IMG_1740066915419.jpg', 'Beautifulll LADY', '😚')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/FB_IMG_1740066915419.jpg" alt="Foggy trail lantern photo"><span class="cap">💝</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/FB_IMG_1740095591583.jpg', 'Even more beautiful than the flowers🌼', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/FB_IMG_1740095591583.jpg" alt="Foggy trail lantern photo"><span class="cap">🌻🌻🌻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20251016_182152_923.jpg', 'Even more beautiful than the flowers🌼', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20251016_182152_923.jpg" alt="Foggy trail lantern photo"><span class="cap">🌻🌻🌻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20251016_182153_496.jpg', 'Even more beautiful than the flowers🌼', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20251016_182153_496.jpg" alt="Foggy trail lantern photo"><span class="cap">🌻🌻🌻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20251016_182224_341.jpg', 'Even more beautiful than the flowers🌼', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20251016_182224_341.jpg" alt="Foggy trail lantern photo"><span class="cap">🌻🌻🌻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20260925_112414_409.jpg', 'Even more beautiful than the flowers🌼', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/06db8eedfb7d6d2bdc61375221dbed81e1702fba/IMG_20260925_112414_409.jpg" alt="Foggy trail lantern photo"><span class="cap">🌻🌻🌻</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/8c8f2fbc35570ebb2ffb03eeef3a1607.png', '😚😚😚', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/8c8f2fbc35570ebb2ffb03eeef3a1607.png" alt="Foggy trail lantern photo"><span class="cap">🫧🫧🌟</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/d03e0544cdd51abdd0e08256b3d98ba4.png', '😚😚😚', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/d03e0544cdd51abdd0e08256b3d98ba4.png" alt="Foggy trail lantern photo"><span class="cap">🫧🫧🌟</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/IMG_20250622_104928_744.jpg', '😚😚😚', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/IMG_20250622_104928_744.jpg" alt="Foggy trail lantern photo"><span class="cap">🫧🫧🌟</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/FB_IMG_1740096724797.jpg', '😚😚😚', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/FB_IMG_1740096724797.jpg" alt="Foggy trail lantern photo"><span class="cap">🫧🫧🌟</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/690682075_2049906009264875_8281401612545131099_n.jpg', 'The beautiful gurll I have ever seen😍', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/690682075_2049906009264875_8281401612545131099_n.jpg" alt="Foggy trail lantern photo"><span class="cap">📸📸📸</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/FB_IMG_1741650687614.jpg', '🌸🌸🌸', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/cf62e03649fc4f2b9b0ea8cadf95208729d570c4/FB_IMG_1741650687614.jpg" alt="Foggy trail lantern photo"><span class="cap">💐💐💐</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/IMG_20260712_203826_927.jpg', 'Did U shy gurll?', '😍')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/IMG_20260712_203826_927.jpg" alt="Foggy trail lantern photo"><span class="cap">🌊</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/IMG_20250622_104901_121.jpg', 'Cute Cute Cute🫶', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/IMG_20250622_104901_121.jpg" alt="Foggy trail lantern photo"><span class="cap">🫶🫶🫶</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096693701.jpg', 'Cute Cute Cute🫶', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096693701.jpg" alt="Foggy trail lantern photo"><span class="cap">🫶🫶🫶</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096117027.jpg', 'Cute Cute Cute🫶', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096117027.jpg" alt="Foggy trail lantern photo"><span class="cap">🫶🫶🫶</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096096562.jpg', 'Cute Cute Cute🫶', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096096562.jpg" alt="Foggy trail lantern photo"><span class="cap">🫶🫶🫶</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/658794064_2015696982685778_965007032980947833_n.jpg', 'Cute Cute Cute🫶', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/658794064_2015696982685778_965007032980947833_n.jpg" alt="Foggy trail lantern photo"><span class="cap">🫶🫶🫶</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/IMG_20250622_104914_795.jpg', 'Cute Cute Cute🫶', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/IMG_20250622_104914_795.jpg" alt="Foggy trail lantern photo"><span class="cap">🫶🫶🫶</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096032165.jpg', 'I am so proud of U💪', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/FB_IMG_1740096032165.jpg" alt="Foggy trail lantern photo"><span class="cap">🫰</span></div>
+    <div class="polaroid" onclick="openLightbox('https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/648847007_1997863047802505_7879877120362547128_n.jpg', 'I am so proud of U💪', '')"><img src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/6b53730658386abb4aa5441a4386d337db686be7/648847007_1997863047802505_7879877120362547128_n.jpg" alt="Foggy trail lantern photo"><span class="cap">🫰</span></div>
+  </div>
+</section>
+
+<!-- WISH -->
+<section id="wish">
+  <div class="wish-section">
+    <div class="quote-mark">"</div>
+    <p class="wish-text">Happy birthday to a girl who brings so much light and kindness into this world. Another year older, but you only get more amazing. Hope your day is a beautiful reminder of how loved, appreciated, and special you are.</p>
+    <div class="signoff">— with all my love 😽</div>
+  </div>
+</section>
+
+<!-- PRESENT / SURPRISE SECTION -->
+<section class="present-section" id="present-section">
+  <div class="section-head">
+    <div class="tag khmer">I Have Something to let U Know</div>
+    <h2>A Little Surprise For You 🎁</h2>
+    <p class="khmer">Click the box to see What's inside!</p>
+  </div>
+
+  <div class="gift-hub-card">
+    <div id="unopenedGift" class="unopened-box" onclick="openGiftBox()">
+      <div class="gift-emoji-icon">🎁</div>
+      <h3 style="font-family:'Baloo 2', sans-serif; font-size:1.4rem; color:var(--pink-deep); margin-top:12px;">Click to Unwrap! ✨</h3>
+      <p class="khmer" style="font-size:0.9rem; color:var(--plum); opacity:0.7;">មានអ្វីដ៏ពិសេសមួយកំពុងរង់ចាំអូននៅទីនេះ</p>
+    </div>
+
+    <div id="openedGift" class="opened-box-content">
+      <div style="font-size: 5rem; animation: float 3s ease-in-out infinite;">💖</div>
+      <h3 class="win-heart-title">Congratulations 🎉<br>You won my Heart ❤️</h3>
+      <p class="win-heart-sub khmer">
+        កាដូដ៏មានតម្លៃបំផុតរបស់បង គឺបេះដូង និងសេចក្តីស្រឡាញ់ទាំងអស់ដែលបងមានសម្រាប់អូន! រីករាយថ្ងៃខួបកំណើត​​ Babe 😽💕
+      </p>
+      <video 
+  width="100%" 
+  height="auto" 
+  controls 
+  preload="metadata" 
+  playsinline 
+  poster="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/refs/heads/main/pic1.jpg?raw=true"
+  style="max-width: 100%; border-radius: 8px; background: #000;">
+  
+  <!-- ដាក់វីដេអូដែលមានទម្រង់ .webm (file តូច និងច្បាស់ល្អ សាកសមនឹង browser ទំនើប) -->
+  <source src="link-video-របស់អ្នក.webm" type="video/webm">
+  
+  <!-- ដាក់វីដេអូទ្រង់ទ្រាយ .mp4 សម្រាប់ backup -->
+  <source src="https://raw.githubusercontent.com/tantan885-sudo/magurl_ImageBD25/main/ma_gurl_bd.mp4" type="video/mp4">
+  
+  កម្មវិធីរុករកបណ្តាញរបស់អ្នកមិនគាំទ្រស្លាកវីដេអូនោះទេ។
+</video>
+      <button class="rewrap-btn khmer" onclick="resetGiftBox()">ខ្ចប់កាដូឡើងវិញ 🎁</button>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal-overlay" id="lightbox" onclick="closeLightbox()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="Photo preview">
+    <h3 id="lightboxTitle" class="display" style="color:var(--pink-deep); margin-bottom: 6px;">Title</h3>
+    <p id="lightboxDesc" class="khmer" style="color:var(--plum); font-size:0.95rem;">Description</p>
+  </div>
+</div>
+
+<footer>made with 💗 for Mon Petit Chou · Oct 24</footer>
+
+<script>
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'u') {
+    event.preventDefault();
+  }
+});
+
+// ---------- floating background emojis ----------
+const floaty = document.getElementById('floaty');
+const emojis = ['🎈','✨','💖','🎉','🌼','⭐','🌸','💕'];
+if (floaty) {
+  for(let i=0;i<18;i++){
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (14 + Math.random()*18) + 'px';
+    s.style.animationDuration = (10 + Math.random()*14) + 's';
+    s.style.animationDelay = (Math.random()*10) + 's';
+    floaty.appendChild(s);
+  }
+}
+
+// ---------- Click Sparkle / Heart Effect ----------
+window.addEventListener('click', (e) => {
+  if (e.target.closest('button') || e.target.closest('.candle') || e.target.closest('.polaroid') || e.target.closest('.unopened-box')) return;
+  const heart = document.createElement('div');
+  heart.textContent = ['💖','✨','🌸','💕'][Math.floor(Math.random()*4)];
+  heart.style.position = 'fixed';
+  heart.style.left = e.clientX + 'px';
+  heart.style.top = e.clientY + 'px';
+  heart.style.fontSize = '24px';
+  heart.style.pointerEvents = 'none';
+  heart.style.zIndex = '9999';
+  heart.style.transition = 'all 1s ease-out';
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.style.transform = 'translateY(-60px) scale(1.4)';
+    heart.style.opacity = '0';
+  }, 20);
+
+  setTimeout(() => heart.remove(), 1000);
+});
+
+// ---------- Background Music Controls ----------
+const birthdayAudio = document.getElementById('birthdayAudio');
+
+window.toggleBirthdayAudio = async function() {
+  const btnText = document.getElementById('audioText');
+  const btnIcon = document.getElementById('audioIcon');
+
+  if (!birthdayAudio) return;
+
+  if (!birthdayAudio.paused) {
+    birthdayAudio.pause();
+    if (btnText) btnText.textContent = "ចាក់ភ្លេង";
+    if (btnIcon) btnIcon.textContent = "🎵";
+    return;
+  }
+
+  try {
+    await birthdayAudio.play();
+    if (btnText) btnText.textContent = "ផ្អាកភ្លេង";
+    if (btnIcon) btnIcon.textContent = "🎶";
+  } catch (err) {
+    if (btnText) btnText.textContent = "មិនអាចចាក់ភ្លេងបាន";
+    if (btnIcon) btnIcon.textContent = "⚠️";
+  }
+};
+
+// ---------- Candle & Microphone Blow Logic ----------
+let offCount = 0;
+const totalCandles = document.querySelectorAll('.candle').length;
+
+function extinguish(el) {
+  if (!el.classList.contains('off')) {
+    el.classList.add('off');
+    offCount++;
+    if (offCount === totalCandles) {
+      document.getElementById('cakeTitle').innerText = '🎉 Happy Birthday! Make a Wish! 🎉';
+      burstConfetti();
+    }
+  }
+}
+
+function blowAll() {
+  document.querySelectorAll('.candle:not(.off)').forEach((c, idx) => {
+    setTimeout(() => extinguish(c), idx * 200);
+  });
+}
+
+const micBtn = document.getElementById('micBtn');
+let micAudioCtx, analyser, micStream;
+
+micBtn.addEventListener('click', async () => {
+  if (micAudioCtx) {
+    micStream.getTracks().forEach(t => t.stop());
+    micAudioCtx.close();
+    micAudioCtx = null;
+    micBtn.classList.remove('active');
+    micBtn.innerText = '🎤 ផ្លុំតាម Micro (Blow via Mic)';
+    return;
+  }
+
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = micAudioCtx.createAnalyser();
+    const src = micAudioCtx.createMediaStreamSource(micStream);
+    src.connect(analyser);
+
+    micBtn.classList.add('active');
+    micBtn.innerText = '🎙️ កំពុងស្តាប់... ផ្លុំឥឡូវនេះ!';
+    listenBlow();
+  } catch (err) {
+    alert('ត្រូវការការអនុញ្ញាតប្រើ Microphone');
+  }
+});
+
+function listenBlow() {
+  if (!micAudioCtx) return;
+  const data = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(data);
+  let avg = data.reduce((a, b) => a + b, 0) / data.length;
+
+  if (avg > 40) blowAll();
+  requestAnimationFrame(listenBlow);
+}
+
+// ---------- Lightbox Modal Logic ----------
+window.openLightbox = function(imgSrc, title, desc) {
+  const img = document.getElementById('lightboxImg');
+  const t = document.getElementById('lightboxTitle');
+  const d = document.getElementById('lightboxDesc');
+  const box = document.getElementById('lightbox');
+  
+  if (img) img.src = imgSrc;
+  if (t) t.textContent = title;
+  if (d) d.textContent = desc;
+  if (box) box.classList.add('active');
+};
+
+window.closeLightbox = function() {
+  const box = document.getElementById('lightbox');
+  if (box) box.classList.remove('active');
+};
+
+// ---------- GIFT BOX UNWRAP LOGIC ----------
+window.openGiftBox = function() {
+  const unopened = document.getElementById('unopenedGift');
+  const opened = document.getElementById('openedGift');
+  if (unopened) unopened.style.display = 'none';
+  if (opened) opened.classList.add('show');
+  burstConfetti();
+};
+
+window.resetGiftBox = function() {
+  const opened = document.getElementById('openedGift');
+  const unopened = document.getElementById('unopenedGift');
+  if (opened) opened.classList.remove('show');
+  if (unopened) unopened.style.display = 'flex';
+};
+
+// ---------- build October 2001 calendar ----------
+const calGrid = document.getElementById('calGrid');
+if (calGrid) {
+  const dows = ['S','M','T','W','T','F','S'];
+  dows.forEach(d=>{
+    const el = document.createElement('div');
+    el.className = 'dow';
+    el.textContent = d;
+    calGrid.appendChild(el);
+  });
+  const firstDayIndex = 1;
+  const daysInMonth = 31;
+  for(let i=0;i<firstDayIndex;i++){
+    const el = document.createElement('div');
+    el.className = 'day blank';
+    calGrid.appendChild(el);
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    const el = document.createElement('div');
+    el.className = 'day' + (d===24 ? ' bday' : '');
+    el.textContent = d;
+    calGrid.appendChild(el);
+  }
+}
+
+// ---------- Confetti Explosions ----------
+const canvas = document.getElementById('confetti');
+const ctx = canvas ? canvas.getContext('2d') : null;
+
+function resize(){ 
+  if (canvas) {
+    canvas.width = window.innerWidth; 
+    canvas.height = window.innerHeight; 
+  }
+}
+resize();
+window.addEventListener('resize', resize);
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function burstConfetti(){
+  if(reduceMotion || !ctx || !canvas) return;
+  const colors = ['#FF9BB8','#FFD35E','#8FD3E8','#FF7A5C','#4A2545'];
+  const originX = window.innerWidth / 2;
+  const originY = window.innerHeight / 2;
+  const particles = [];
+  for(let i=0;i<140;i++){
+    const angle = Math.random()*Math.PI*2;
+    const speed = 4 + Math.random()*8;
+    particles.push({
+      x: originX, y: originY,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed - 3,
+      size: 5 + Math.random()*6,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random()*360,
+      vr: (Math.random()-0.5)*10,
+      life: 100
+    });
+  }
+  function frame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    particles.forEach(p=>{
+      if(p.life<=0) return;
+      alive = true;
+      p.vy += 0.12;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= 1.3;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(p.life/100,0);
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+    });
+    if(alive) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+
+<!-- Lively gallery -->
+<style>
+.polaroid.wait{opacity:0}
+.polaroid.seen{animation:pol-in .8s cubic-bezier(.34,1.56,.64,1) backwards,pol-sway 3.6s ease-in-out .8s infinite}
+.polaroid.seen:nth-child(3n+2){animation-delay:.15s,.95s}
+.polaroid.seen:nth-child(3n){animation-delay:.3s,1.5s}
+.polaroid.seen:nth-child(even){animation-direction:normal,reverse}
+.polaroid.seen img{animation:pol-zoom 7s ease-in-out infinite}
+.polaroid.seen .cap{animation:pol-cap 2s ease-in-out infinite}
+.polaroid::before{content:"💖";position:absolute;top:-12px;right:-8px;z-index:2;font-size:1.4rem}
+.polaroid.seen::before{animation:pol-heart 1.4s ease-in-out infinite}
+.polaroid:active{scale:.95}
+.modal-overlay.active img{animation:pol-in .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pol-in{from{opacity:0;scale:.5;translate:0 70px;rotate:-18deg}}
+@keyframes pol-sway{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -8px;rotate:3deg}75%{translate:0 -3px;rotate:-3deg}}
+@keyframes pol-zoom{0%,100%{scale:1;clip-path:inset(0)}50%{scale:1.1;clip-path:inset(4.55%)}}
+@keyframes pol-cap{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes pol-heart{0%,100%{scale:1}30%{scale:1.4}}
+</style>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    e.target.classList.toggle('seen', e.isIntersecting);
+    e.target.classList.toggle('wait', !e.isIntersecting);
+  }), {threshold: 0.05});
+  document.querySelectorAll('.polaroid').forEach(card => {
+    const img = card.querySelector('img');
+    if (img) img.loading = 'lazy';
+    io.observe(card);
+  });
+})();
+</script>
+</body>
+</html>
